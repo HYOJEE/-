@@ -1,0 +1,14 @@
+.contact_con1 {
+    width: 100%;
+    background: #f1eaea;
+}
+
+.contact_con1 .inner {
+    height: 700px;
+    padding: 80px 60px;
+    box-sizing: border-box;
+}
+
+.contact_con1 h3 {
+    font-size: 28px;
+    font-weight: 600;}

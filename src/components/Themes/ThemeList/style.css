@@ -1,0 +1,183 @@
+@charset "utf-8";
+
+/* 1. 기본 배경 및 초기화 */
+
+body {
+    margin: 0;
+
+    padding: 0;
+
+    background-color: #141414; /* 바깥쪽 전체 배경 */
+
+    font-family: 'Roboto', sans-serif;
+}
+
+/* 2. 전체를 감싸는 컨테이너: 내부 요소들을 무조건 가로 중앙으로 정렬 */
+
+.main-wrapper {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center; /* 가로 중앙 정렬 핵심 */
+
+    background-color: #141414;
+}
+
+/* 3. 상단 컨트롤 레이아웃 (검색바 + 드롭다운) */
+
+.main-layout {
+    width: 100%;
+
+    max-width: 1920px; /* 전체 가이드 너비 유지 */
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    padding: 40px 60px;
+
+    box-sizing: border-box;
+}
+
+/* 검색바 & 드롭다운 스타일 유지 */
+
+.search-bar-container {
+    display: flex;
+
+    width: 100%;
+
+    max-width: 610px;
+
+    height: 70.698px;
+
+    padding: 0 28px;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-sizing: border-box;
+
+    border-radius: 14px;
+
+    border: 3px solid #fff;
+
+    background: #141414;
+
+    box-shadow: 4px 4px 0px 0px #2dd4bf;
+}
+
+.search-input {
+    background: transparent;
+
+    border: none;
+
+    color: #fff;
+
+    font-size: 24px;
+
+    font-weight: 500;
+
+    outline: none;
+
+    width: 85%;
+
+    line-height: 1;
+}
+
+/* 4. 카드 리스트 섹션: ★중앙 정렬 수정★ */
+
+.theme-list-section {
+    width: 100%;
+
+    max-width: 1920px;
+
+    padding: 140px 60px;
+
+    box-sizing: border-box;
+
+    /* ★ 핵심: 화면이 줄어들어도 남는 공간을 좌우 균등하게 배분하여 가운데로 보냄 ★ */
+
+    margin: 0 auto;
+
+    display: flex;
+
+    justify-content: center; /* 내부 inner를 중앙으로 */
+}
+
+.theme-list-section .inner {
+    width: 100%;
+}
+
+/* 카드 그리드: 첫 줄 일직선 정렬 유지 */
+
+.card-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(4, 1fr) !important;
+
+    column-gap: 40px !important;
+
+    row-gap: 148px !important;
+
+    align-items: start !important; /* 상단 라인 고정 */
+
+    width: 100% !important;
+}
+
+.card-item {
+    width: 100% !important;
+
+    display: flex !important;
+
+    justify-content: center !important;
+
+    margin-top: 0 !important; /* 어긋남 방지 강제 초기화 */
+}
+
+.card-item img {
+    width: 100% !important;
+
+    height: auto !important;
+
+    display: block !important;
+
+    object-fit: contain;
+
+    vertical-align: top !important;
+
+    /* [추가] 애니메이션 속도 설정: 0.3초 동안 부드럽게 변함 */
+
+    transition: all 0.3s ease-in-out;
+
+    cursor: pointer;
+}
+
+/* ★ [추가] 마우스를 올렸을 때(Hover) 효과 ★ */
+
+.card-item img:hover {
+    /* 1. 카드를 위로 15px 이동 */
+
+    transform: translateY(-15px) scale(1.02);
+}
+
+/* 5. 반응형 처리: 화면이 작아질 때 정렬 보완 */
+
+@media (max-width: 1200px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* 2개씩 배치 */
+    }
+
+    .main-layout {
+        flex-direction: column;
+
+        align-items: center; /* 모바일에서도 중앙 정렬 */
+
+        gap: 20px;
+    }
+}

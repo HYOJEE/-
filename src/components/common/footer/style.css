@@ -1,0 +1,163 @@
+@charset "utf-8";
+
+/* =========================================
+   Footer 전체 레이아웃
+   ========================================= */
+.footer-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+}
+
+/* =========================================
+   1. 상단 민트색 박스 (PROJECT REQUEST)
+   ========================================= */
+.project-request-bar {
+    /* 레이아웃 설정 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start; /* 위쪽 정렬 */
+    gap: 10px;
+
+    /* 크기 및 여백 */
+    width: 100%;
+    height: 200px; /* 요청하신 200px 높이 */
+    padding: 40px 60px; /* 상하 40px, 좌우 60px */
+    box-sizing: border-box; /* 패딩 포함 크기 계산 */
+
+    /* 스타일 */
+    background: #15d2a6; /* 민트색 */
+
+    /* 텍스트 스타일 */
+    color: #161616; /* 짙은 회색 */
+    font-size: 24px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+/* =========================================
+   2. 하단 검은색 컨텐츠 영역
+   ========================================= */
+.footer-content {
+    width: 100%;
+    background-color: #141414;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* [수정] 상단 여백 (민트박스와 회색박스 사이 간격) */
+    padding-top: 34px; /* 기존 100px에서 34px로 수정 */
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* -----------------------------------------
+   중간 회색 박스 컨테이너
+   ----------------------------------------- */
+.info-container {
+    display: flex;
+    flex-direction: row; /* 가로 배치 */
+    flex-wrap: wrap; /* 줄바꿈 허용 */
+    justify-content: center; /* 중앙 정렬 */
+    width: 1800px; /* 전체 폭 */
+    gap: 24px; /* 박스 사이 간격 */
+    margin-bottom: 34px; /* 회색 박스와 하단 빅타이포 사이 간격 */
+}
+
+/* -----------------------------------------
+   개별 회색 박스 디자인
+   ----------------------------------------- */
+.info-box {
+    width: 580px;
+    height: 110px;
+    border-radius: 25.366px;
+    background: #323232;
+
+    /* 텍스트 배치를 위한 position 설정 */
+    position: relative;
+    box-sizing: border-box;
+
+    /* 기본 폰트 설정 */
+    color: #fff;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+}
+
+/* 왼쪽 상단 제목 (CONTACT US 등) */
+.box-title {
+    position: absolute;
+    top: 25px;
+    left: 40px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* 오른쪽 하단 내용 (전화번호, 주소 등) */
+.box-content {
+    position: absolute;
+    bottom: 25px;
+    right: 40px;
+
+    text-align: right;
+    font-size: 16px;
+    font-weight: 300;
+    opacity: 0.6; /* 약간 흐리게 */
+    line-height: 1.4;
+}
+
+/* -----------------------------------------
+   하단 빅타이포 (ESCAPE)
+   ----------------------------------------- */
+.footer-typo {
+    width: 100%;
+    text-align: center;
+
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 360px;
+    font-weight: 900;
+    color: #d9fff6;
+
+    /* 줄간격과 자간 조절로 바닥에 딱 붙게 설정 */
+    line-height: 0.75;
+    letter-spacing: -10.8px;
+
+    margin: 0;
+    /* 폰트 특성에 따라 하단 여백이 남을 경우 마이너스 마진으로 조정 */
+    margin-bottom: -30px;
+}
+
+/* =========================================
+   반응형 (노트북 등 작은 화면 대응)
+   ========================================= */
+@media (max-width: 1850px) {
+    /* 회색 박스 컨테이너 너비 유동적으로 변경 */
+    .info-container {
+        width: 95%;
+        gap: 15px;
+    }
+
+    /* 박스 크기도 약간 줄임 */
+    .info-box {
+        width: 32%; /* 3개 나열 유지 */
+        min-width: 300px;
+        padding: 20px;
+    }
+
+    .box-title {
+        left: 20px;
+        top: 20px;
+        font-size: 18px;
+    }
+    .box-content {
+        right: 20px;
+        bottom: 20px;
+        font-size: 14px;
+    }
+
+    /* 빅타이포 크기 줄임 */
+    .footer-typo {
+        font-size: 18vw; /* 화면 너비의 18% */
+    }
+}

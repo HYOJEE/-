@@ -1,0 +1,124 @@
+@charset "utf-8";
+
+/* =========================================
+   Themes Visual 섹션 (전체 배경 및 레이아웃)
+   ========================================= */
+.themes-visual {
+    width: 100%;
+    background-color: #141414; /* 배경색 */
+
+    display: flex;
+    justify-content: center;
+
+    /* 상하 여백 (필요 시 조절) */
+    padding: 60px 0;
+    padding-bottom: 195px;
+}
+
+/* 내부 컨텐츠 컨테이너 */
+.themes-visual .inner {
+    width: 100%;
+    /* [요청하신 너비] max-width로 적용하여 반응형 대응 */
+    max-width: 1836px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* [요청하신 간격] 빅 타이포와 텍스트 그룹 사이의 간격 */
+    gap: 119px;
+
+    padding: 0 20px; /* 화면이 작을 때를 대비한 최소 여백 */
+    box-sizing: border-box;
+}
+
+/* =========================================
+   1. 빅 타이포 (THEMES)
+   ========================================= */
+.themes-big-typo {
+    /* [요청하신 스타일] */
+    color: #d9fff6;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 350px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 350px; /* 100% */
+    letter-spacing: -10.5px;
+
+    margin: 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   2. 텍스트 그룹 (Title + Body)
+   ========================================= */
+.themes-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* 타이틀과 본문 사이의 간격 (이미지 기반 임의 설정, 약 40px) */
+    gap: 40px;
+}
+
+/* 타이틀 (CHOOSE YOUR STORY) */
+.themes-title {
+    /* [요청하신 스타일] */
+    color: #fff;
+    text-align: center;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 44px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.2; /* 120% */
+    letter-spacing: -0.88px;
+
+    margin: 0;
+}
+
+/* 본문 (당신이 완성할...) */
+.themes-desc {
+    /* [요청하신 스타일] */
+    color: #fff;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2; /* 120% */
+    letter-spacing: -0.64px;
+}
+
+.themes-desc p {
+    margin: 0;
+}
+
+/* =========================================
+   반응형 처리 (화면 좁아질 때)
+   ========================================= */
+@media (max-width: 1200px) {
+    .themes-visual .inner {
+        gap: 60px; /* 간격 축소 */
+    }
+
+    /* 350px 폰트는 모바일에서 너무 크므로 vw 단위로 변경 */
+    .themes-big-typo {
+        font-size: 18vw;
+        line-height: 1;
+        letter-spacing: -2px;
+        /* word-break: break-all; 필요시 줄바꿈 */
+    }
+
+    .themes-title {
+        font-size: 28px;
+    }
+
+    .themes-desc {
+        font-size: 18px;
+    }
+
+    .themes-text-group {
+        gap: 20px;
+    }
+}

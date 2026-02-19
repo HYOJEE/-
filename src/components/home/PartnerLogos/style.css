@@ -1,0 +1,144 @@
+@charset "utf-8";
+
+/* =========================================
+   1. 메인 컨테이너 설정
+   ========================================= */
+.main-container {
+    width: 100%;
+    height: 900px;
+    background-color: #15d2a6; /* 민트색 */
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 배너는 위, 텍스트는 아래 */
+
+    padding: 100px 0 80px 0;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. 무한 롤링 배너 (수정된 부분)
+   ========================================= */
+.rolling-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.rolling-track {
+    display: flex;
+    align-items: center;
+    /* [수정 1] gap 속성을 제거합니다. (대신 logo-item에 마진 사용) */
+    /* gap: 80px; -> 삭제 */
+
+    width: max-content; /* 자식 요소들의 전체 너비만큼 늘어남 */
+
+    /* 10초 동안 무한 반복 (속도는 숫자를 변경하여 조절하세요) */
+    animation: infinite-scroll 10s linear infinite;
+}
+
+.logo-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    /* [수정 2] 아이템 우측에 여백을 줍니다. */
+    margin-right: 80px;
+}
+
+.logo-item img {
+    height: 40px; /* 로고 높이 */
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0); /* 로고 검은색 */
+}
+
+/* [수정 3] 무한 루프 애니메이션 로직 변경 */
+@keyframes infinite-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* 전체 길이의 정확히 절반(-50%)만큼 이동하면
+           복제된 첫 번째 로고가, 원래 첫 번째 로고 위치에 딱 맞게 겹쳐집니다. */
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   3. 하단 빅 타이포 스타일
+   ========================================= */
+.bottom-content {
+    width: 100%;
+    padding: 0 60px;
+    box-sizing: border-box; /* 패딩 포함 계산 */
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.main-title {
+    color: #161616;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 150px;
+    font-weight: 900;
+    line-height: 100%;
+    margin: 0;
+    letter-spacing: -3px;
+}
+
+.sub-text-box {
+    color: #161616;
+    text-align: right;
+    font-family: 'Roboto', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.sub-text-box p {
+    margin: 0;
+}
+
+/* =========================================
+   4. 반응형 처리 (화면 폭 1200px 이하)
+   ========================================= */
+@media (max-width: 1200px) {
+    .main-container {
+        height: auto;
+        min-height: 600px;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 0;
+        gap: 60px;
+    }
+
+    .bottom-content {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 20px;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 13vw;
+        line-height: 1.1;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .sub-text-box {
+        text-align: center;
+        font-size: 18px;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .rolling-wrapper {
+        margin-bottom: 20px;
+    }
+}

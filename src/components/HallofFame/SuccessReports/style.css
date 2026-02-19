@@ -1,0 +1,174 @@
+@charset "utf-8";
+
+/* =========================================
+   전체 섹션 레이아웃
+   ========================================= */
+.reports-section {
+    width: 100%;
+    background-color: #141414;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 190px;
+}
+
+.reports-section .inner {
+    width: 100%;
+    max-width: 1920px;
+    padding: 0 60px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   [공통] 타이틀 텍스트 스타일
+   ========================================= */
+.report-title {
+    color: #fff;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+/* =========================================
+   [핵심 1] 모든 요소의 규격 통일 (가로 530px)
+   타이틀 박스와 이미지가 같은 크기를 가져야 간격이 맞습니다.
+   ========================================= */
+.success-title-box,
+.insights-title-box,
+.report-card {
+    /* 너비와 높이를 고정 */
+    width: 530px;
+    height: 720px;
+
+    /* 레이아웃이 깨지지 않도록 설정 */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex-shrink: 0; /* 공간 부족해도 줄어들지 않게 함 (반응형 전까지) */
+}
+
+/* 이미지 스타일 별도 지정 */
+.report-card {
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================
+   [핵심 2] 행 레이아웃 (간격 자동 분배)
+   ========================================= */
+.success-row,
+.insights-row {
+    display: flex;
+    width: 100%;
+
+    /* [중요] 양쪽 끝과 사이에 균등하게 배치 -> 위아래 줄 라인이 딱 맞음 */
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 0;
+}
+
+/* --- 1. SUCCESS REPORTS 세부 스타일 --- */
+.success-row {
+    /* 텍스트가 왼쪽 위 */
+    align-items: flex-start;
+    border-bottom: 3px solid #fff; /* 전체 하단 선 */
+}
+
+.success-title-box {
+    align-items: flex-start; /* 텍스트 좌측 정렬 */
+    padding-top: 48px;
+    gap: 10px;
+}
+
+.success-title-box .report-title {
+    text-align: left;
+}
+
+/* --- 2. INSIGHTS 세부 스타일 --- */
+.insights-row {
+    align-items: center; /* 이미지는 중앙 정렬 느낌 */
+    border-bottom: 3px solid #fff; /* 전체 하단 선 */
+}
+
+.insights-title-box {
+    align-items: flex-end; /* 텍스트 우측 정렬 */
+    padding-top: 48px;
+    gap: 10px;
+    /* 테두리 없음 (행 전체에 적용했으므로) */
+}
+
+.insights-title-box .report-title {
+    text-align: right;
+}
+
+/* =========================================
+   반응형 처리 (화면 좁아질 때)
+   ========================================= */
+
+/* 1. 화면이 1750px보다 작아져서 530px 3개가 안 들어갈 때 */
+@media (max-width: 1750px) {
+    .success-row,
+    .insights-row {
+        gap: 20px;
+    }
+
+    /* 고정 크기 해제하고 비율로 변경 */
+    .success-title-box,
+    .insights-title-box,
+    .report-card {
+        width: 32%; /* 3등분 */
+        height: auto;
+    }
+
+    /* 높이가 달라질 수 있으므로 최소 높이나 비율 설정 (선택사항) */
+    .success-title-box,
+    .insights-title-box {
+        min-height: 400px; /* 텍스트 박스 최소 높이 확보 */
+    }
+}
+
+/* 2. 모바일 (1200px 이하) - 세로 배치 */
+@media (max-width: 1200px) {
+    .reports-section .inner {
+        padding: 0 20px;
+        gap: 80px;
+    }
+
+    .success-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .insights-row {
+        flex-direction: column-reverse; /* 타이틀 위로 */
+        align-items: center;
+        gap: 40px;
+        border-bottom: none;
+    }
+
+    /* 요소들 너비 100% */
+    .success-title-box,
+    .insights-title-box,
+    .report-card {
+        width: 100%;
+        max-width: 530px; /* 너무 커지지 않게 제한 */
+        height: auto;
+        align-items: center; /* 텍스트 중앙 정렬 */
+        padding-top: 0;
+        padding-bottom: 20px;
+    }
+
+    /* 모바일에서 테두리 위치 조정 */
+    .insights-title-box {
+        border-bottom: 3px solid #fff;
+    }
+
+    .report-title {
+        text-align: center !important;
+    }
+}

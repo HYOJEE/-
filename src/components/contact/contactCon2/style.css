@@ -1,0 +1,18 @@
+.contact_con2 {
+    width: 100%;
+    background: url('/public/images/img_7.png') center / cover no-repeat;
+    background-attachment: fixed;
+}
+
+.contact_con2 .inner {
+    height: 600px;
+    padding: 80px 60px;
+    box-sizing: border-box;
+}
+
+.contact_con2 h3 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #fff;
+}

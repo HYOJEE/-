@@ -1,0 +1,69 @@
+@charset "utf-8";
+
+/* 1. 다른 페이지 간섭을 막기 위해 전용 클래스 사용 */
+.home-themes {
+    width: 100%;
+    height: auto;
+    background: #141414;
+    padding-top: 120px;
+    /* [수정] 세 번째 카드가 400px 밀려나므로 하단 여백을 대폭 늘려야 배경이 안 짤립니다 */
+    padding-bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ★ 중요: 다른 페이지의 .inner와 섞이지 않게 설정 */
+.home-themes .inner {
+    width: 100% !important;
+    max-width: 1920px !important;
+    padding: 0 60px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.home-themes .big-typo {
+    color: #fff;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 150px;
+    font-weight: 900;
+    line-height: 100%;
+    margin-bottom: 80px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+/* 2. 카드 리스트: 갑자기 커지는 현상 방지 */
+.home-themes .card-list {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 60px !important;
+    width: 100% !important;
+}
+
+/* 3. 카드 아이템: 너비를 380px로 강력 고정 */
+.home-themes .card-item {
+    flex: 0 0 380px !important;
+    width: 380px !important;
+    position: relative;
+    margin-top: 0;
+}
+
+/* 계단식 배치 복구 */
+.home-themes .card-item:nth-child(2) {
+    margin-top: 200px !important;
+}
+.home-themes .card-item:nth-child(3) {
+    margin-top: 400px !important;
+}
+
+/* 4. 이미지 크기 제어 [수정] */
+.home-themes .card-item img {
+    width: 380px !important;
+    /* [수정] 고정 높이를 auto로 바꾸면 세로가 짤리지 않고 원본 비율대로 다 보입니다 */
+    height: auto !important;
+    display: block;
+    /* [수정] 이미지가 잘리지 않도록 contain으로 변경하거나 cover를 제거합니다 */
+    object-fit: contain;
+}

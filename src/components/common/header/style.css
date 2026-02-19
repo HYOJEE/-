@@ -1,0 +1,98 @@
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* 요청하신 높이 80px */
+    background-color: #141414; /* 다크 배경 */
+    backdrop-filter: blur(10px); /* 뒷배경 블러 효과 */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+#header .inner {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 60px; /* 요청하신 양옆 마진 60px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* 로고 중앙 배치의 기준 */
+}
+
+/* 좌우 메뉴 영역 동일 너비 설정 */
+.nav_side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* 왼쪽 메뉴는 오른쪽 끝(로고 쪽)으로 정렬 */
+.nav_side.left {
+    justify-content: flex-end;
+    margin-right: 100px; /* 로고와의 간격 */
+}
+
+/* 오른쪽 메뉴는 왼쪽 끝(로고 쪽)으로 정렬 */
+.nav_side.right {
+    justify-content: flex-start;
+    margin-left: 320px; /* 로고와의 간격 */
+}
+
+.nav_side ul {
+    display: flex;
+    align-items: center;
+    gap: 300px; /* 메뉴 사이 간격 */
+    list-style: none;
+}
+
+.nav_side ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em; /* 세련된 자간 */
+    transition: color 0.3s;
+}
+
+.nav_side ul li a:hover {
+    color: #00ffcc; /* 포인트 민트색 */
+}
+
+/* 중앙 로고 완벽 고정 */
+.logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.logo img {
+    height: 28px; /* 로고 높이에 맞춰 조절 */
+    display: block;
+}
+
+/* 언어 버튼 스타일 */
+.btn_lang {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.btn_lang img {
+    height: 30px; /* lang.png 크기 조절 */
+    display: block;
+}
+
+.btn_lang:hover {
+    transform: scale(1.05);
+}

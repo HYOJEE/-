@@ -1,0 +1,66 @@
+.main_visual {
+    width: 100%;
+    background-color: #141414;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main_visual .inner {
+    width: 100%;
+    max-width: 1920px;
+    /* margin: 0 auto; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 상단 메인 타이틀 서체 스타일 */
+.main_title {
+    width: 1845px;
+    color: #d9fff6;
+    font-family: 'Zalando Sans Expanded', sans-serif;
+    font-size: 360px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: normal;
+    letter-spacing: -10.8px;
+    text-align: center;
+    margin-top: 50px; /* 헤더와의 간격 조절 */
+}
+
+/* 동영상 영역 스타일 */
+.video_container {
+    width: 1800px;
+    height: 528px;
+
+    overflow: hidden;
+    margin-top: -40px; /* 타이틀과 살짝 겹치거나 붙는 느낌 조절 */
+}
+
+.video_container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 영역에 꽉 차게 설정 */
+}
+
+/* 하단 설명 텍스트 영역 */
+.visual_desc {
+    display: flex;
+    width: 1920px;
+    padding: 190px 60px;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual_desc p {
+    color: #fff;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 38.4px */
+    letter-spacing: -0.64px;
+}
